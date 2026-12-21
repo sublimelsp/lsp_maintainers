@@ -43,7 +43,7 @@ Options:
   ```
 
   To show only the errors of that package and not the errors of LSP, give the package directory to the type check:
-  `uv run basedpyright LSP-pyright`.
+  `uv run python -B ../scripts/type-check.py LSP-pyright`.
 - `--preferred-branch BRANCH` - clone the branch `BRANCH` of each package. If a package does not have that branch, the
   script clones its latest release.
 - `--local NAME=PATH` - do not clone the package `NAME` and instead export the current commit (`HEAD`) of the local git
@@ -85,8 +85,15 @@ Then type-check all packages:
 cd repositories
 uv sync
 uv pip install -r requirements-packages.txt
-uv run basedpyright
+uv run python -B ../scripts/type-check.py
 ```
+
+Sublime Text runs each package in the plugin host of the Python version in the `.python-version` file of the package.
+The `type-check.py` script runs basedpyright once for each of those Python versions, with the packages of that
+version, because basedpyright checks the standard library for only one Python version in a run. Packages without a
+`.python-version` file are checked with the `pythonVersion` of `repositories/pyproject.toml`. Running `uv run
+basedpyright` yourself checks all packages with that one version, so it reports false errors in packages for a newer
+plugin host.
 
 ### GitHub action
 

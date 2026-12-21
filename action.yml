@@ -90,4 +90,4 @@ runs:
       run: |
         uv sync
         uv pip install -r requirements-packages.txt
-        uv run basedpyright
+        uv run python -B ../scripts/type-check.py
